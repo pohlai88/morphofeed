@@ -9,15 +9,15 @@ import { HOME_SECTION_SPLIT } from "@/features/home/components/home-section-layo
 
 function LineVisual({ tone }: { tone: number }) {
   const toneClass = [
-    "from-[rgba(12,28,52,1)] to-[rgba(25,56,92,0.92)]",
-    "from-[rgba(10,22,45,1)] to-[rgba(23,45,81,0.92)]",
-    "from-[rgba(14,30,58,1)] to-[rgba(28,60,98,0.9)]",
+    "from-[rgba(13,29,56,1)] to-[rgba(25,52,86,0.9)]",
+    "from-[rgba(10,22,45,1)] to-[rgba(22,42,78,0.9)]",
+    "from-[rgba(14,30,58,1)] to-[rgba(28,57,96,0.88)]",
   ][tone % 3]!;
 
   return (
     <div className={`relative h-28 overflow-hidden bg-gradient-to-br ${toneClass}`} aria-hidden>
-      <div className="absolute left-[14%] top-[22%] h-12 w-12 rounded-full border border-white/70 bg-white/[0.02]" />
-      <div className="absolute left-[38%] top-[20%] h-12 w-12 rounded-full border border-white/70 bg-white/[0.02]" />
+      <div className="absolute left-[14%] top-[24%] h-12 w-12 rounded-full border border-white/18 bg-white/[0.03]" />
+      <div className="absolute left-[38%] top-[22%] h-12 w-12 rounded-full border border-white/18 bg-white/[0.03]" />
       <div className="absolute inset-x-[16%] top-[52%] h-px rotate-[8deg] bg-gradient-to-r from-transparent via-white/14 to-transparent" />
       <div className="absolute inset-0 bg-grain opacity-20" />
     </div>
@@ -34,7 +34,7 @@ export function DocumentedScienceSection() {
           </p>
           <h2
             id="science-title"
-            className="max-w-[9ch] font-display text-[2.85rem] font-semibold leading-[0.93] tracking-tight text-parchment md:text-[4rem]"
+            className="max-w-[9ch] font-display text-[2.65rem] font-semibold leading-[0.94] tracking-tight text-parchment md:text-[3.75rem]"
           >
             {documentedScienceIntro.headline}
           </h2>
@@ -42,7 +42,7 @@ export function DocumentedScienceSection() {
           <blockquote className="max-w-xl border-l border-brand-500/55 pl-5 text-sm italic leading-8 text-parchment/92">
             {documentedScienceIntro.supportLine}
           </blockquote>
-          <div className="flex flex-wrap gap-2 pt-2">
+          <div className="flex flex-wrap gap-2 pt-1">
             <span className="rounded-full border border-brand-500/22 px-3 py-1 text-[11px] uppercase tracking-[0.22em] text-brand-300">
               {productLines.length} product lines
             </span>
@@ -59,7 +59,7 @@ export function DocumentedScienceSection() {
           {productLines.map((line, index) => (
             <article
               key={line.id}
-              className="overflow-hidden rounded-[1.7rem] border border-white/[0.08] bg-canvas/88 shadow-panel transition duration-300 hover:border-white/[0.12]"
+              className="overflow-hidden rounded-[1.65rem] border border-white/[0.08] bg-canvas/88 shadow-panel transition duration-300 hover:border-white/[0.12]"
             >
               <LineVisual tone={index} />
               <div className="p-5">
@@ -71,12 +71,12 @@ export function DocumentedScienceSection() {
                     </span>
                   ) : null}
                 </div>
-                <h3 className="mt-4 font-display text-[1.7rem] leading-[0.96] tracking-tight text-parchment">
+                <h3 className="mt-4 font-display text-[1.75rem] leading-[0.98] tracking-tight text-parchment">
                   {line.name}
                 </h3>
                 <p className="mt-3 text-sm font-medium leading-6 text-brand-300">{line.tagline}</p>
                 <p className="mt-4 line-clamp-4 text-sm leading-7 text-subtle">{line.summary}</p>
-                <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.2em] text-parchment/70">
+                <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.2em] text-parchment/65">
                   {line.platform}
                 </p>
               </div>

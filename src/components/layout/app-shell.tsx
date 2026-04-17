@@ -10,10 +10,10 @@ const navItems: { label: string; to: string; end?: boolean }[] = [
 export function AppShell() {
   return (
     <div className="min-h-screen bg-canvas text-parchment">
-      <header className="sticky top-0 z-50 border-b border-white/[0.05] bg-canvas/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-white/[0.05] bg-canvas/82 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[78rem] flex-wrap items-center justify-between gap-4 px-5 py-4 md:px-6 lg:px-8">
           <NavLink to="/" className="group block">
-            <p className="font-display text-[2rem] font-semibold tracking-tight text-parchment transition group-hover:text-brand-300">
+            <p className="font-display text-[1.9rem] font-semibold tracking-tight text-parchment transition group-hover:text-brand-300">
               MorphoFeed
             </p>
             <p className="text-xs text-subtle">Traditional → Precision</p>
