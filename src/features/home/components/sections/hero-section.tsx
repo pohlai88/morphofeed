@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { MorphologyField } from "@/components/visuals/morphology-field";
 import { hero, thesis } from "@/content/morphofeed";
 
 const SIGNALS = [
@@ -12,78 +11,89 @@ const SIGNALS = [
 export function HeroSection() {
   return (
     <section
-      className="relative overflow-hidden rounded-[2.75rem] border border-white/[0.08] bg-[#0a0a0c] shadow-panel"
+      className="relative overflow-hidden rounded-[2.5rem] border border-white/[0.08] bg-surface/55 shadow-panel"
       aria-labelledby="hero-heading"
     >
+      <div className="absolute inset-0 bg-hero-mesh opacity-80" aria-hidden />
+      <div className="absolute inset-0 bg-grain opacity-35" aria-hidden />
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_22%_20%,rgba(201,166,104,0.14),transparent_24%),radial-gradient(circle_at_78%_18%,rgba(58,95,150,0.22),transparent_24%),linear-gradient(180deg,rgba(10,10,12,0.92)_0%,rgba(10,10,12,0.72)_100%)]"
+        className="pointer-events-none absolute inset-y-0 left-[12%] w-[28rem] bg-[radial-gradient(circle_at_center,rgba(201,166,104,0.13),transparent_60%)] blur-3xl"
         aria-hidden
       />
-      <div className="pointer-events-none absolute inset-0 bg-grain opacity-40" aria-hidden />
+      <div
+        className="pointer-events-none absolute right-[-5%] top-[5%] h-[26rem] w-[26rem] bg-[radial-gradient(circle_at_center,rgba(36,81,142,0.22),transparent_62%)] blur-3xl"
+        aria-hidden
+      />
 
-      <div className="relative grid gap-10 px-6 py-8 md:px-8 md:py-10 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:items-stretch lg:px-10 lg:py-10">
-        <div className="flex flex-col justify-center lg:max-w-xl">
-          <p className="text-xs font-medium uppercase tracking-[0.28em] text-brand-400">MorphoFeed</p>
+      <div className="relative grid gap-8 p-6 md:p-8 xl:grid-cols-[minmax(0,0.46fr)_minmax(0,0.54fr)] xl:items-center xl:p-10">
+        <div className="relative z-10 flex flex-col justify-center">
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-brand-400">MorphoFeed</p>
           <h1
             id="hero-heading"
-            className="mt-5 font-display text-4xl font-semibold leading-[1.02] tracking-tight text-parchment md:text-5xl lg:text-[4.2rem]"
+            className="mt-5 max-w-[10ch] font-display text-[2.9rem] font-semibold leading-[0.97] tracking-tight text-parchment md:text-[4.25rem] xl:text-[4.8rem]"
           >
             {hero.headline}
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-8 text-subtle md:text-lg">{hero.subheadline}</p>
-          <p className="mt-8 max-w-xl border-l border-brand-500/40 pl-5 font-display text-lg italic leading-relaxed text-brand-200/95 md:text-[1.35rem]">
+          <p className="mt-6 max-w-xl text-base leading-8 text-subtle md:text-[1.15rem]">{hero.subheadline}</p>
+
+          <p className="mt-8 max-w-xl border-l border-brand-500/55 pl-5 font-display text-[1.2rem] italic leading-relaxed text-brand-200 md:text-[1.45rem]">
             {thesis.structural}
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-4">
+          <div className="mt-8 flex flex-wrap gap-3">
             <Link
               to="/products"
-              className="inline-flex items-center justify-center rounded-full bg-brand-500 px-6 py-3 text-sm font-semibold text-canvas shadow-[0_12px_36px_rgba(184,132,45,0.28)] transition hover:bg-brand-400"
+              className="rounded-full bg-brand-500 px-6 py-3 text-sm font-semibold text-canvas shadow-[0_12px_36px_rgba(201,166,104,0.26)] transition hover:bg-brand-400"
             >
               Explore product lines
             </Link>
             <Link
               to="/documented-science"
-              className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.02] px-6 py-3 text-sm font-medium text-parchment transition hover:bg-white/[0.05]"
+              className="rounded-full border border-white/[0.14] bg-canvas/35 px-6 py-3 text-sm font-medium text-parchment transition hover:bg-white/[0.05]"
             >
               View documented science
             </Link>
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-[2.2rem] border border-white/[0.08] bg-canvas/80 shadow-panel">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_68%_18%,rgba(201,166,104,0.18),transparent_16%),radial-gradient(circle_at_52%_36%,rgba(232,230,227,0.12),transparent_18%),linear-gradient(180deg,rgba(10,10,12,0.08),rgba(10,10,12,0.56))]" aria-hidden />
-          <MorphologyField className="aspect-[9/6] h-auto w-full object-cover opacity-[0.92]" />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas via-canvas/15 to-transparent" aria-hidden />
+        <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.08] bg-canvas/80 shadow-panel">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(201,166,104,0.18),transparent_18%),radial-gradient(circle_at_65%_62%,rgba(23,67,126,0.35),transparent_28%),linear-gradient(145deg,rgba(8,10,13,1)_0%,rgba(15,20,29,0.98)_48%,rgba(13,32,58,0.92)_100%)]" />
+          <div className="absolute inset-0 bg-grain opacity-35" />
 
-          <div className="pointer-events-none absolute left-[10%] top-[18%] h-36 w-36 rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-xl" aria-hidden />
-          <div className="pointer-events-none absolute bottom-[14%] right-[10%] h-52 w-52 rounded-full border border-white/10 bg-white/[0.04] backdrop-blur-xl" aria-hidden />
-          <div className="pointer-events-none absolute left-[18%] top-[46%] h-px w-[52%] rotate-[9deg] bg-gradient-to-r from-transparent via-white/25 to-transparent" aria-hidden />
-
-          <div className="absolute inset-x-5 bottom-5 grid gap-3 md:grid-cols-2">
-            <div className="rounded-[1.3rem] border border-white/[0.08] bg-canvas/80 px-4 py-4 backdrop-blur-sm">
-              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-brand-400">Founding thesis</p>
-              <p className="mt-2 font-display text-lg leading-tight text-parchment">{thesis.structural}</p>
+          <div className="relative aspect-[9/7] min-h-[26rem]">
+            <div className="absolute left-[10%] top-[18%] h-28 w-28 rounded-full border border-white/20 bg-white/[0.06] backdrop-blur-md md:h-36 md:w-36" />
+            <div className="absolute right-[10%] top-[34%] h-40 w-40 rounded-full border border-white/15 bg-white/[0.05] backdrop-blur-md md:h-52 md:w-52" />
+            <div className="absolute bottom-[12%] right-[4%] h-40 w-40 rounded-full border border-white/12 bg-white/[0.04] backdrop-blur-md md:h-56 md:w-56" />
+            <div className="absolute left-[8%] top-[54%] h-px w-[58%] rotate-[16deg] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+            <div className="absolute left-[18%] top-[44%] h-px w-[42%] rotate-[7deg] bg-gradient-to-r from-transparent via-brand-300/30 to-transparent" />
+            <div className="absolute left-[56%] top-[26%] rounded-xl border border-white/[0.08] bg-canvas/65 px-4 py-3 backdrop-blur-sm">
+              <p className="text-[10px] uppercase tracking-[0.22em] text-subtle">retained architecture</p>
+              <p className="mt-1 text-sm text-brand-300">SKU specification</p>
             </div>
-            <div className="rounded-[1.3rem] border border-white/[0.08] bg-canvas/80 px-4 py-4 backdrop-blur-sm">
-              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-brand-400">Commercial answer</p>
-              <p className="mt-2 text-sm leading-relaxed text-parchment/85">{thesis.finalAnswer}</p>
+
+            <div className="absolute inset-x-5 bottom-5 grid gap-3 md:grid-cols-2">
+              <div className="rounded-[1.25rem] border border-white/[0.08] bg-canvas/78 px-4 py-4 backdrop-blur-sm">
+                <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-brand-400">Founding thesis</p>
+                <p className="mt-3 font-display text-[1.35rem] leading-tight text-parchment">{thesis.structural}</p>
+              </div>
+              <div className="rounded-[1.25rem] border border-white/[0.08] bg-canvas/78 px-4 py-4 backdrop-blur-sm">
+                <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-brand-400">Commercial answer</p>
+                <p className="mt-3 text-sm leading-7 text-parchment/90">{thesis.finalAnswer}</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-white/[0.08] bg-[#121216]/90 px-6 py-4 md:px-8 lg:px-10">
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-          {SIGNALS.map((signal) => (
-            <div key={signal} className="flex items-center gap-3 text-sm text-parchment/85">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-brand-600/25 bg-brand-900/20 text-brand-300">
-                •
-              </span>
-              <span>{signal}</span>
-            </div>
-          ))}
-        </div>
+      <div className="relative grid gap-px border-t border-white/[0.06] bg-white/[0.04] md:grid-cols-2 xl:grid-cols-4">
+        {SIGNALS.map((signal) => (
+          <div key={signal} className="flex items-center gap-3 bg-canvas/24 px-5 py-4 text-sm text-subtle">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-brand-500/30 text-[10px] text-brand-300">
+              •
+            </span>
+            <span>{signal}</span>
+          </div>
+        ))}
       </div>
     </section>
   );
