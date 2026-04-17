@@ -10,7 +10,7 @@ const navItems: { label: string; to: string; end?: boolean }[] = [
 export function AppShell() {
   return (
     <div className="min-h-screen bg-canvas text-parchment">
-      <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-canvas/84 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-white/[0.05] bg-canvas/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[78rem] flex-wrap items-center justify-between gap-4 px-5 py-4 md:px-6 lg:px-8">
           <NavLink to="/" className="group block">
             <p className="font-display text-[2rem] font-semibold tracking-tight text-parchment transition group-hover:text-brand-300">
@@ -18,7 +18,7 @@ export function AppShell() {
             </p>
             <p className="text-xs text-subtle">Traditional → Precision</p>
           </NavLink>
-          <nav className="flex flex-wrap items-center gap-1 rounded-full border border-white/[0.08] bg-surface/55 p-1 sm:gap-2">
+          <nav className="flex flex-wrap items-center gap-1 rounded-full border border-white/[0.08] bg-surface/45 p-1 sm:gap-1.5">
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
@@ -28,8 +28,8 @@ export function AppShell() {
                   [
                     "rounded-full px-3 py-2 text-sm font-medium transition sm:px-4",
                     isActive
-                      ? "bg-white/[0.08] text-brand-300"
-                      : "text-subtle hover:bg-white/[0.05] hover:text-parchment",
+                      ? "bg-white/[0.07] text-brand-300"
+                      : "text-subtle hover:bg-white/[0.04] hover:text-parchment",
                   ].join(" ")
                 }
               >
@@ -38,7 +38,7 @@ export function AppShell() {
             ))}
             <a
               href="/#product-architecture"
-              className="rounded-full px-3 py-2 text-sm font-medium text-subtle transition hover:bg-white/[0.05] hover:text-parchment sm:px-4"
+              className="rounded-full px-3 py-2 text-sm font-medium text-subtle transition hover:bg-white/[0.04] hover:text-parchment sm:px-4"
             >
               Architecture
             </a>
