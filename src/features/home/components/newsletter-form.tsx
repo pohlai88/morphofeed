@@ -50,9 +50,7 @@ export function NewsletterForm() {
         </button>
       </div>
       {errors.email ? <p className="text-sm text-ember">{errors.email.message}</p> : null}
-      {isSubmitSuccessful ? (
-        <p className="text-sm text-brand-300">You are on the list.</p>
-      ) : null}
+      {isSubmitSuccessful ? <p className="text-sm text-brand-300">You are on the list.</p> : null}
     </form>
   );
 }

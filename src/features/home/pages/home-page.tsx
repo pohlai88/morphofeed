@@ -11,17 +11,27 @@ import { TechnicalCapabilitySection } from "@/features/home/components/sections/
 
 export function HomePage() {
   return (
-    <div className="space-y-20 md:space-y-28">
-      <HeroSection />
-      <PlateauSection />
-      <HeritageBridgeSection />
-      <DoctrineSection />
-      <ProductArchitectureSection />
-      <DocumentedScienceSection />
-      <SpeciesSection />
-      <TechnicalCapabilitySection />
-      <CollaborationSection />
-      <DevHealthStrip />
+    <div className="relative">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-[36rem] bg-hero-mesh opacity-80"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-24 h-[120rem] bg-grain opacity-40"
+      />
+      <div className="relative space-y-18 md:space-y-24">
+        <HeroSection />
+        <PlateauSection />
+        <HeritageBridgeSection />
+        <DoctrineSection />
+        <ProductArchitectureSection />
+        <DocumentedScienceSection />
+        <SpeciesSection />
+        <TechnicalCapabilitySection />
+        <CollaborationSection />
+        <DevHealthStrip />
+      </div>
     </div>
   );
 }

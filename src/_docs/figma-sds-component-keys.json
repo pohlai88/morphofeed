@@ -1,0 +1,23 @@
+{
+  "fileKey": "1havEKL6hsAVb4EDdYeIWm",
+  "simpleDesignSystemLibraryKey": "lk-e0ffcff14368019c4f30f45401cd233d6cbc5f869988484192d04cbbef801fb0064ef68feaa8a2775ee4f1f05d9a4af1a6d07b2658eac4aefb7afb18728c4066",
+  "components": {
+    "HeroSlot": "f03243fcf7dae95962d6a876fbdc4046b0d6307f",
+    "HeroBasic": "54e6189d0df062b7df6b370811f154ae24eed832",
+    "Button": "cc8b558dc7d9684011b6b99ce8e6509399bc836b",
+    "Card": "a5bde480886231526d7dd890df3779dc15b52423",
+    "Footer": "1718e04cd9e38ae64c8fdeec6fdac2dad0a133c4",
+    "CardGridIcon": "618041c057b7b9b525fa74cdb3a4c21c1e0e5c60",
+    "StatsCard": "7b01e43596110132560308669a4d91d2af023e23"
+  },
+  "homeSectionMapping": {
+    "HeroSection": ["HeroSlot", "HeroBasic"],
+    "PlateauSection": ["CardGridIcon", "Card"],
+    "CollaborationSection": ["Card", "Button"]
+  },
+  "figmaNodes": {
+    "sdsHomeWrapper": "2:2",
+    "htmlCaptureHome": "6:153",
+    "captureUrl": "https://www.figma.com/design/1havEKL6hsAVb4EDdYeIWm?node-id=6-153"
+  }
+}

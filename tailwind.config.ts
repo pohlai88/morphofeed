@@ -41,7 +41,7 @@ export default {
       backgroundImage: {
         "hero-mesh":
           "radial-gradient(ellipse 80% 60% at 50% -20%, rgba(184, 132, 45, 0.15), transparent), radial-gradient(ellipse 60% 40% at 100% 50%, rgba(196, 92, 38, 0.06), transparent)",
-        "grain":
+        grain:
           "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E\")",
       },
     },

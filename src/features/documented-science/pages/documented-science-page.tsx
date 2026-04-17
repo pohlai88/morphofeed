@@ -1,8 +1,4 @@
-import {
-  documentedScienceIntro,
-  productLines,
-  scienceReferences,
-} from "@/content/morphofeed";
+import { documentedScienceIntro, productLines, scienceReferences } from "@/content/morphofeed";
 
 export function DocumentedSciencePage() {
   return (
@@ -73,7 +69,10 @@ export function DocumentedSciencePage() {
         <p className="mt-4 text-subtle leading-relaxed">{documentedScienceIntro.closingThesis}</p>
       </section>
 
-      <section className="rounded-[2rem] border border-white/[0.08] bg-surface/50 p-8 md:p-10" aria-labelledby="refs-heading">
+      <section
+        className="rounded-[2rem] border border-white/[0.08] bg-surface/50 p-8 md:p-10"
+        aria-labelledby="refs-heading"
+      >
         <h2 id="refs-heading" className="font-display text-2xl text-parchment">
           Scientific support
         </h2>

@@ -6,8 +6,7 @@
 
 /** Benchmark §2, §12 — differentiating thesis */
 export const thesis = {
-  structural:
-    "We do not start from a by-product. We start from trapped structural value.",
+  structural: "We do not start from a by-product. We start from trapped structural value.",
   finalQuestion: "Why does this company exist if ordinary fermentation already exists?",
   finalAnswer:
     "Because it does not merely ferment materials. It redesigns the structural expression of value.",
@@ -27,11 +26,26 @@ export const plateauSection = {
   intro:
     "Many feed materials contain value, but express it poorly. The site’s logic starts from where ordinary ingredients stop performing.",
   points: [
-    { label: "Structural lock-up", text: "Nutrients and function remain bound in morphology that standard processing does not unlock predictably." },
-    { label: "ANF burden", text: "Anti-nutritional and stability constraints blunt formulation performance and predictability." },
-    { label: "Unstable expression", text: "Batch-to-batch drift without specification-grade control of retained and removed fractions." },
-    { label: "Digestibility kinetics", text: "Release and access do not match the performance window the animal actually uses." },
-    { label: "Wrong morphology for stage", text: "Material logic is misaligned with species, life stage, and the ration context." },
+    {
+      label: "Structural lock-up",
+      text: "Nutrients and function remain bound in morphology that standard processing does not unlock predictably.",
+    },
+    {
+      label: "ANF burden",
+      text: "Anti-nutritional and stability constraints blunt formulation performance and predictability.",
+    },
+    {
+      label: "Unstable expression",
+      text: "Batch-to-batch drift without specification-grade control of retained and removed fractions.",
+    },
+    {
+      label: "Digestibility kinetics",
+      text: "Release and access do not match the performance window the animal actually uses.",
+    },
+    {
+      label: "Wrong morphology for stage",
+      text: "Material logic is misaligned with species, life stage, and the ration context.",
+    },
   ],
 } as const;
 
@@ -44,18 +58,15 @@ export const heritageBridgeSection = {
   columns: [
     {
       title: "Deep fermentation intelligence",
-      body:
-        "Chinese fermentation heritage exemplifies how transformation was practiced as disciplined material intelligence — respectfully referenced here as intellectual history, not exotic branding.",
+      body: "Chinese fermentation heritage exemplifies how transformation was practiced as disciplined material intelligence — respectfully referenced here as intellectual history, not exotic branding.",
     },
     {
       title: "Translation into modern systems",
-      body:
-        "That logic translates into modern strain strategy, bioprocess control, retained-value design, fractionation, and commercial ingredient architecture — not folklore, but engineering.",
+      body: "That logic translates into modern strain strategy, bioprocess control, retained-value design, fractionation, and commercial ingredient architecture — not folklore, but engineering.",
     },
     {
       title: "European industrial seriousness",
-      body:
-        "Execution is framed with Spanish-rooted industrial confidence and European manufacturing rigor: process credibility, technical maturity, understated warmth, and global ambition.",
+      body: "Execution is framed with Spanish-rooted industrial confidence and European manufacturing rigor: process credibility, technical maturity, understated warmth, and global ambition.",
     },
   ],
 } as const;
@@ -92,7 +103,8 @@ export const productArchitectureSection = {
       slug: "bran-transformation-systems",
       name: "Bran Transformation Systems",
       shortLabel: "Bran",
-      discipline: "Structural grain value reinterpreted through controlled transformation and fraction discipline.",
+      discipline:
+        "Structural grain value reinterpreted through controlled transformation and fraction discipline.",
     },
     {
       slug: "fast-protein-systems",
@@ -104,19 +116,22 @@ export const productArchitectureSection = {
       slug: "postbiotic-functional-systems",
       name: "Postbiotic Functional Systems",
       shortLabel: "Postbiotic",
-      discipline: "Retained-function fractions with specification discipline, not generic fermentation outcomes.",
+      discipline:
+        "Retained-function fractions with specification discipline, not generic fermentation outcomes.",
     },
     {
       slug: "energy-carrier-systems",
       name: "Energy / Carrier Systems",
       shortLabel: "Energy / carrier",
-      discipline: "Energy delivery and matrix behavior designed for real ration and mixing constraints.",
+      discipline:
+        "Energy delivery and matrix behavior designed for real ration and mixing constraints.",
     },
     {
       slug: "custom-bioactive-systems",
       name: "Custom Bioactive Systems",
       shortLabel: "Custom bioactive",
-      discipline: "Co-developed bioactive lines for specific programs, species, or market requirements.",
+      discipline:
+        "Co-developed bioactive lines for specific programs, species, or market requirements.",
     },
   ],
 } as const;
@@ -128,12 +143,30 @@ export const technicalCapabilitySection = {
   intro:
     "Industrial credibility is expressed through disciplined capability language — not factory tourism, not generic biotech gloss.",
   capabilities: [
-    { title: "Fermentation design", text: "Dominant and supplement bioprocess logic aligned to retained metabolite strategy." },
-    { title: "Fractionation", text: "Selective retention and removal as product architecture, not accidental output." },
-    { title: "Retained-value characterization", text: "Measurement that supports specification, not storytelling." },
-    { title: "Pilot-to-scale thinking", text: "Ideas tested against industrial reality before market promises." },
-    { title: "Specification discipline", text: "Outputs held to targets the feed industry can actually use." },
-    { title: "Formulation logic", text: "Ingredient behavior in real matrices, species, and life-stage contexts." },
+    {
+      title: "Fermentation design",
+      text: "Dominant and supplement bioprocess logic aligned to retained metabolite strategy.",
+    },
+    {
+      title: "Fractionation",
+      text: "Selective retention and removal as product architecture, not accidental output.",
+    },
+    {
+      title: "Retained-value characterization",
+      text: "Measurement that supports specification, not storytelling.",
+    },
+    {
+      title: "Pilot-to-scale thinking",
+      text: "Ideas tested against industrial reality before market promises.",
+    },
+    {
+      title: "Specification discipline",
+      text: "Outputs held to targets the feed industry can actually use.",
+    },
+    {
+      title: "Formulation logic",
+      text: "Ingredient behavior in real matrices, species, and life-stage contexts.",
+    },
   ],
 } as const;
 
@@ -391,8 +424,7 @@ export const productFamilyDetails: Record<string, ProductFamilyDetail> = {
       "High-performance grow-out, transition diets, and species where amino acid timing is economically decisive.",
     whatItIsNot:
       "Not crude protein marketing; not a single digestibility number without formulation context.",
-    validation:
-      "Dose-response discipline, matrix stability checks, and partner-led trial design.",
+    validation: "Dose-response discipline, matrix stability checks, and partner-led trial design.",
   },
   "postbiotic-functional-systems": {
     slug: "postbiotic-functional-systems",
@@ -421,10 +453,8 @@ export const productFamilyDetails: Record<string, ProductFamilyDetail> = {
       "Matrix-aware design: how lipids and carriers interact with minerals, fiber, and process conditions.",
     whereItFits:
       "High-energy rations, pelleted systems, and applications where separation, oxidation, or handling losses matter.",
-    whatItIsNot:
-      "Not generic fat spraying; not energy density without process discipline.",
-    validation:
-      "Process window testing, oxidative stability tracks, and formulation fit studies.",
+    whatItIsNot: "Not generic fat spraying; not energy density without process discipline.",
+    validation: "Process window testing, oxidative stability tracks, and formulation fit studies.",
   },
   "custom-bioactive-systems": {
     slug: "custom-bioactive-systems",
@@ -437,8 +467,7 @@ export const productFamilyDetails: Record<string, ProductFamilyDetail> = {
       "Joint definition of retained function, removal discipline, and specification gates — then build backward.",
     whereItFits:
       "Strategic programs requiring exclusivity windows, regional constraints, or species-specific innovation tracks.",
-    whatItIsNot:
-      "Not speculative R&D theater; not custom without measurable acceptance criteria.",
+    whatItIsNot: "Not speculative R&D theater; not custom without measurable acceptance criteria.",
     validation:
       "Stage-gated milestones: characterization, pilot, scale, and claims discipline aligned to market entry.",
   },

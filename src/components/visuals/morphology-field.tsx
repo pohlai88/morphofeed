@@ -71,7 +71,13 @@ export function MorphologyField({ className = "" }: { className?: string }) {
         stroke="rgba(232,228,220,0.2)"
         fill="rgba(18,20,26,0.85)"
       />
-      <text x="575" y="138" fill="rgba(232,228,220,0.45)" fontSize="13" fontFamily="system-ui, sans-serif">
+      <text
+        x="575"
+        y="138"
+        fill="rgba(232,228,220,0.45)"
+        fontSize="13"
+        fontFamily="system-ui, sans-serif"
+      >
         retained architecture
       </text>
       <text x="575" y="168" fill="rgba(184,132,45,0.9)" fontSize="15" fontFamily="Georgia, serif">

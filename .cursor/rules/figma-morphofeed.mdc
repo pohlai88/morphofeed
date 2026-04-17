@@ -1,0 +1,40 @@
+---
+description: Figma MCP integration and design-to-code for MorphoFeed (tokens, paths, file keys).
+globs: src/**/*.tsx
+alwaysApply: false
+---
+
+# MorphoFeed + Figma MCP
+
+## Reference files
+
+- **Figma Design file:** `fileKey` `1havEKL6hsAVb4EDdYeIWm` — [Untitled](https://www.figma.com/design/1havEKL6hsAVb4EDdYeIWm/Untitled)
+- **HTML capture (home parity):** [node `6:153`](https://www.figma.com/design/1havEKL6hsAVb4EDdYeIWm?node-id=6-153) — rasterized snapshot of localhost `/` for layout reference; expires per Figma asset TTL.
+- **SDS hand-build frame:** node `2:2` — `MorphoFeed — Home` wrapper with imported **Simple Design System** instances (Hero Slot, Card, Footer).
+- **SDS library key & component keys:** [src/_docs/figma-sds-component-keys.json](src/_docs/figma-sds-component-keys.json)
+
+## Tokens (do not invent new palette)
+
+- **Colors:** `tailwind.config.ts` — `canvas`, `surface`, `raised`, `parchment`, `subtle`, `brand` (50–900), `ember`, `moss`.
+- **Typography:** `--font-display` (Cormorant Garamond), `--font-body` (DM Sans) in [src/styles/index.css](src/styles/index.css).
+- When Figma MCP returns **hex** values, map to the nearest semantic token above; only use arbitrary values like `bg-[#090a0c]` if no token fits.
+
+## Visual / text balance (design upgrades)
+
+- Target **~30% text / ~70% illustration, diagrams, and images** by section area and emphasis—**guideline only**; avoid filler diagrams. Practical guidance: [design-content-balance.mdc](design-content-balance.mdc). For restrained, editorial polish: project skill **morphofeed-ui-quality** (`.cursor/skills/morphofeed-ui-quality/SKILL.md`).
+
+## Component and content rules
+
+- **Copy:** Single source of truth is [src/content/morphofeed.ts](src/content/morphofeed.ts). Do not replace marketing copy with text from Figma screenshots unless the product owner updates `morphofeed.ts`. Layout can still favor visuals while preserving copy (columns, max-width, pairing with diagrams).
+- **Layout:** App chrome lives in [src/components/layout/app-shell.tsx](src/components/layout/app-shell.tsx). Home sections live in [src/features/home/components/sections/](src/features/home/components/sections/).
+- **Custom SVG:** [src/components/visuals/morphology-field.tsx](src/components/visuals/morphology-field.tsx) — prefer keeping SVG in code; Figma captures may rasterize it for reference only.
+
+## MCP workflows
+
+1. **`get_design_context` + `get_screenshot`** — treat output as **reference**; adapt to existing Tailwind patterns and tokens.
+2. **`use_figma` / figma-generate-design** — import SDS components by **componentKey** from `search_design_system` (scoped to Simple Design System `libraryKey` in `figma-sds-component-keys.json`).
+3. **`generate_figma_design`** — optional localhost capture; add/remove [index.html](index.html) capture script only during capture sessions.
+
+## Stack
+
+- React 18, Vite 7, React Router 6, Tailwind 3, TypeScript strict.

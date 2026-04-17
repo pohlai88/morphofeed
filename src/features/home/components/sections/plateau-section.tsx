@@ -1,31 +1,44 @@
 import { plateauSection } from "@/content/morphofeed";
+import { HOME_SECTION_SPLIT } from "@/features/home/components/home-section-layout";
 
 export function PlateauSection() {
   return (
     <section className="scroll-mt-24" aria-labelledby="plateau-title">
-      <p className="text-xs font-medium uppercase tracking-[0.25em] text-brand-400">
-        {plateauSection.eyebrow}
-      </p>
-      <h2
-        id="plateau-title"
-        className="mt-3 font-display text-3xl font-semibold text-parchment md:text-4xl"
-      >
-        {plateauSection.title}
-      </h2>
-      <p className="mt-4 max-w-3xl text-subtle leading-relaxed">{plateauSection.intro}</p>
-      <ol className="mt-10 space-y-0 border border-white/[0.08] rounded-2xl overflow-hidden divide-y divide-white/[0.06] bg-surface/30">
-        {plateauSection.points.map((item, i) => (
-          <li key={item.label} className="flex flex-col gap-2 px-5 py-5 md:flex-row md:items-start md:gap-8 md:py-6">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-brand-700/50 font-display text-sm font-semibold text-brand-300">
-              {i + 1}
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="font-medium text-parchment">{item.label}</p>
-              <p className="mt-1 text-sm leading-relaxed text-subtle">{item.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <div className={HOME_SECTION_SPLIT}>
+        <div className="space-y-4">
+          <p className="text-xs font-medium uppercase tracking-[0.25em] text-brand-400">
+            {plateauSection.eyebrow}
+          </p>
+          <h2
+            id="plateau-title"
+            className="font-display text-3xl font-semibold text-parchment md:text-4xl"
+          >
+            {plateauSection.title}
+          </h2>
+          <p className="max-w-xl text-sm leading-relaxed text-subtle lg:text-base">{plateauSection.intro}</p>
+        </div>
+        <div className="rounded-[2rem] border border-white/[0.08] bg-surface/35 p-1 shadow-panel">
+          <ol className="grid gap-px overflow-hidden rounded-[calc(2rem-1px)] bg-white/[0.06] sm:grid-cols-2">
+            {plateauSection.points.map((item, i) => (
+              <li
+                key={item.label}
+                className={[
+                  "flex flex-col gap-3 bg-canvas/90 px-5 py-6 md:px-6",
+                  i === 0 ? "sm:col-span-2" : "",
+                ].join(" ")}
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-brand-700/50 bg-brand-900/20 font-display text-base font-semibold text-brand-300">
+                  {i + 1}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-xl text-parchment">{item.label}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-subtle">{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
     </section>
   );
 }

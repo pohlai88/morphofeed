@@ -1,0 +1,36 @@
+---
+description: Visual-first design upgrades — ~30% text, ~70% illustration, diagrams, and images.
+globs: src/**/*.tsx
+alwaysApply: false
+---
+
+# Visual / text balance (design upgrades)
+
+**Guideline, not a template.** Prefer intentional art, photography, or a single strong diagram over repeating generic schematic SVGs. For polish and restraint, use project skill **morphofeed-ui-quality** (`.cursor/skills/morphofeed-ui-quality/SKILL.md`).
+
+## Target ratio
+
+- **~30% text:** Headings, short labels, one-line supporting copy, captions, and tight bullet clusters. Avoid long prose blocks above the fold; split dense copy into scannable chunks with whitespace.
+- **~70% visuals:** Illustrations, diagrams, charts, photography, SVG/vector art, icon-led grids, schematic frames, and decorative fields (e.g. `MorphologyField`). Prefer **one strong visual anchor per major section** over several medium-length paragraphs.
+
+## Page and section layout
+
+- **Area allocation:** In Figma and in code, treat each major block as roughly **70% visual real estate** (image slot, diagram frame, hero art, card media) and **30% textual real estate** (title + short copy). On wide breakpoints, bias grids and flex splits so the visual column or row carries more space (e.g. `lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]` or equivalent with the visual side larger).
+- **Hero and above-the-fold:** Lead with illustration/diagram or large branded visual; keep introductory copy to a headline, subline, and minimal CTAs.
+- **Mid-page sections:** Pair each substantive text block with a diagram, figure, or component preview; do not ship sections that are only typography.
+
+## Implementation (MorphoFeed)
+
+- **Copy source:** Still [src/content/morphofeed.ts](src/content/morphofeed.ts) — the ratio applies to **layout and emphasis**, not to replacing approved strings. Shorten or split presentation in the component (columns, truncation with “read more” only if product agrees) rather than silently deleting content.
+- **Reuse first:** Use [src/components/visuals/](src/components/visuals/) and existing section patterns before adding new image URLs or heavy raster.
+- **Typography:** Display font for hierarchy; body stays visually secondary (size, `max-w-*`, opacity). Long passages get narrower measure and more padding, not larger type.
+
+## Figma MCP alignment
+
+- When using `figma-generate-design` / SDS: assign frame space so **media and diagram frames** dominate; text layers stay in **side columns or narrow bands**. See also [figma-morphofeed.mdc](figma-morphofeed.mdc) for tokens and file keys.
+
+## Anti-patterns
+
+- Full-width paragraphs with no figure, diagram, or branded visual.
+- Sections that are only headings + bullet lists with no illustration or schematic.
+- Oversized captions under tiny thumbnails (unintentionally inverts the ratio).
