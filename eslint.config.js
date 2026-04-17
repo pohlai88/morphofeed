@@ -16,6 +16,7 @@ export default tseslint.config(
       "coverage/**",
       "node_modules/**",
       "playwright-report/**",
+      ".ideas/**",
       // Not part of tsconfig.app.json — avoid projectService parse errors
       "eslint.config.js",
       "postcss.config.js",

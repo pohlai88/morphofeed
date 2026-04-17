@@ -14,13 +14,13 @@ export function HomePage() {
     <div className="relative">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[36rem] bg-hero-mesh opacity-80"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[36rem] bg-hero-mesh opacity-60"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-24 h-[120rem] bg-grain opacity-40"
+        className="pointer-events-none absolute inset-x-0 top-24 h-[120rem] bg-grain opacity-30"
       />
-      <div className="relative space-y-18 md:space-y-24">
+      <div className="relative space-y-16 md:space-y-24">
         <HeroSection />
         <PlateauSection />
         <HeritageBridgeSection />
