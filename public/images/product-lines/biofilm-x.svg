@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="bfx" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f1218"/><stop offset="100%" stop-color="#0a0c10"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#bfx)"/>
+  <g opacity="0.85">
+    <path d="M120 380 Q240 240 400 380 T680 380 T840 380" stroke="#5c6b52" stroke-opacity="0.25" stroke-width="28" stroke-linecap="round" fill="none"/>
+    <path d="M120 400 Q260 280 420 400 T700 400 T840 400" stroke="#c9a668" stroke-opacity="0.2" stroke-width="18" stroke-linecap="round" fill="none"/>
+    <path d="M120 420 Q280 320 440 420 T720 420 T840 420" stroke="#5c6b52" stroke-opacity="0.35" stroke-width="12" stroke-linecap="round" fill="none"/>
+  </g>
+  <g fill="#c9a668" fill-opacity="0.45">
+    <circle cx="220" cy="360" r="9"/><circle cx="380" cy="340" r="9"/><circle cx="520" cy="370" r="9"/>
+    <circle cx="660" cy="355" r="9"/><circle cx="780" cy="365" r="9"/>
+  </g>
+  <path d="M400 200 L520 200 L560 280 L440 280 Z" stroke="#c45c26" stroke-opacity="0.5" stroke-width="2" fill="none" stroke-dasharray="8 6"/>
+  <text x="480" y="560" text-anchor="middle" fill="#a3a39e" font-size="12" font-family="ui-monospace,monospace" letter-spacing="0.12em">EPS MATRIX · BIOFILM DESTABILIZATION</text>
+</svg>

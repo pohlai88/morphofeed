@@ -1,86 +1,49 @@
-import { productArchitectureSection, speciesMatrixSection } from "@/content/morphofeed";
+import { speciesMatrixSection, speciesTargetingVisuals } from "@/content/morphofeed";
 import { HOME_SECTION_SPLIT } from "@/features/home/components/home-section-layout";
 
 export function SpeciesSection() {
-  const shortHeaders = productArchitectureSection.families.map((f) => f.shortLabel);
-
   return (
     <section className="scroll-mt-24" aria-labelledby="species-title">
       <div className={HOME_SECTION_SPLIT}>
-        <div className="space-y-4">
-          <p className="text-xs font-medium uppercase tracking-[0.25em] text-brand-400">
-            {speciesMatrixSection.eyebrow}
-          </p>
+        <div className="space-y-5">
+          <div className="flex items-center gap-4">
+            <div className="h-px w-16 bg-brand-500/55" />
+            <p className="text-xs font-medium uppercase tracking-[0.25em] text-brand-400">
+              {speciesMatrixSection.eyebrow}
+            </p>
+          </div>
+
           <h2
             id="species-title"
-            className="font-display text-3xl font-semibold text-parchment md:text-4xl"
+            className="max-w-[9ch] font-display text-[2.8rem] font-semibold leading-[0.94] tracking-tight text-parchment md:text-[4rem]"
           >
-            {speciesMatrixSection.title}
+            Precision by <span className="italic text-brand-300">Life Stage</span>
           </h2>
-          <p className="max-w-xl text-sm leading-relaxed text-subtle lg:text-base">
-            {speciesMatrixSection.intro}
+
+          <p className="max-w-xl text-sm leading-8 text-subtle lg:text-base">
+            Species-specific formulations optimized for digestive capability, nutritional
+            requirements, and production objectives.
           </p>
         </div>
-        <div className="rounded-[2rem] border border-white/[0.08] bg-surface/40 p-6 shadow-panel md:p-8">
-          <div className="flex flex-wrap gap-2">
-            {shortHeaders.map((header) => (
-              <span
-                key={header}
-                className="rounded-full border border-brand-700/35 bg-brand-900/20 px-3 py-1 text-xs font-medium text-brand-200"
-              >
-                {header}
-              </span>
-            ))}
-          </div>
-          <ol className="mt-6 grid gap-3">
-            {speciesMatrixSection.rows.map((row, index) => (
-              <li
-                key={row.context}
-                className="rounded-[1.25rem] border border-white/[0.08] bg-canvas/85 px-4 py-4"
-              >
-                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-subtle">
-                  {(index + 1).toString().padStart(2, "0")}
-                </p>
-                <p className="mt-2 font-display text-xl leading-tight text-parchment">
-                  {row.context}
-                </p>
-              </li>
-            ))}
-          </ol>
+
+        <div className="grid gap-5 md:grid-cols-3">
+          {speciesTargetingVisuals.map((shot, index) => (
+            <article
+              key={`${shot.src}-${index}`}
+              className="group relative overflow-hidden rounded-[1.4rem] border border-white/[0.08] bg-canvas/90 shadow-panel"
+            >
+              <div className="relative aspect-[0.92/1.18] overflow-hidden">
+                <img
+                  src={shot.src}
+                  alt={shot.alt}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,12,0.06)_0%,rgba(10,10,12,0.08)_42%,rgba(10,10,12,0.34)_100%)]" />
+                <div className="absolute inset-0 bg-grain opacity-15" />
+              </div>
+            </article>
+          ))}
         </div>
-      </div>
-      <div className="mt-8 overflow-x-auto rounded-[2rem] border border-white/[0.08] bg-surface/35 p-1 shadow-panel">
-        <table className="w-full min-w-[1100px] border-collapse overflow-hidden rounded-[calc(2rem-1px)] text-left text-xs md:text-sm">
-          <thead>
-            <tr className="border-b border-white/[0.08] bg-raised/60">
-              <th className="sticky left-0 z-10 min-w-[200px] bg-raised/90 px-3 py-3 font-medium text-parchment">
-                Application context
-              </th>
-              {shortHeaders.map((h) => (
-                <th
-                  key={h}
-                  className="min-w-[140px] px-2 py-3 align-bottom font-display text-[13px] font-semibold leading-tight text-brand-300"
-                >
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {speciesMatrixSection.rows.map((row) => (
-              <tr key={row.context} className="border-b border-white/[0.05] last:border-0">
-                <th className="sticky left-0 z-10 bg-canvas/95 px-3 py-3 text-left font-medium text-parchment">
-                  {row.context}
-                </th>
-                {row.cells.map((cell, i) => (
-                  <td key={i} className="px-2 py-3 align-top text-subtle leading-snug">
-                    {cell}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
       </div>
     </section>
   );

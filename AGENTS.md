@@ -24,10 +24,6 @@ Ask the agent to **read the relevant `SKILL.md`** before Figma or UI refactors.
 - **design-content-balance** — Optional 30/70 visual/text guidance (`alwaysApply: false`).
 - **figma-morphofeed** — Figma file keys, SDS notes, token mapping.
 
-## Docs
-
-- **Codex + Figma MCP prompt (copy-paste)** — [src/_docs/codex-figma-upgrade-prompt.md](src/_docs/codex-figma-upgrade-prompt.md)
-
 ## MCP (Cursor)
 
 - **user-shadcn** — Registry search, examples, add commands.
@@ -37,4 +33,4 @@ Ask the agent to **read the relevant `SKILL.md`** before Figma or UI refactors.
 
 ## Content
 
-Marketing copy source of truth: **`src/content/morphofeed.ts`**.
+Runtime copy: **`src/content/morphofeed.ts`**. Long-form product-line reference (not imported at build): **`src/_docs/product-line/morphofeed.md`**.

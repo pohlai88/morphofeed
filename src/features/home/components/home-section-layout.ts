@@ -1,3 +1,4 @@
-/** ~30% copy column / ~70% diagram column on large screens (see design-content-balance rule). */
-export const HOME_SECTION_SPLIT =
-  "grid gap-8 xl:grid-cols-[minmax(0,0.36fr)_minmax(0,0.64fr)] xl:items-start xl:gap-12";
+import { VISUAL_PRIMARY_GRID } from "@/design/content-balance";
+
+/** ~30% copy column / ~70% visual column on large screens (see `src/design/content-balance.ts`). */
+export const HOME_SECTION_SPLIT = VISUAL_PRIMARY_GRID;

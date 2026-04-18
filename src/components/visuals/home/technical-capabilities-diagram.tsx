@@ -1,4 +1,4 @@
-/** Six capabilities — ring layout (benchmark §7.7). */
+/** Six capabilities — ring layout. */
 export function TechnicalCapabilitiesDiagram({
   count = 6,
   className = "",

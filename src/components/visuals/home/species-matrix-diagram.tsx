@@ -1,4 +1,4 @@
-/** Application matrix — abstract grid backdrop (benchmark §7.6). */
+/** Application matrix — abstract grid backdrop. */
 export function SpeciesMatrixDiagram({ className = "" }: { className?: string }) {
   return (
     <svg

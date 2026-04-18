@@ -1,4 +1,4 @@
-/** SKU doctrine — linear pipeline (benchmark §7.4). */
+/** SKU doctrine — linear pipeline. */
 export function DoctrineFlowDiagram({ className = "" }: { className?: string }) {
   const steps = 5;
   const w = 440;

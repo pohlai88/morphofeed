@@ -102,13 +102,13 @@ This should be labeled as an **advanced commercial line**. The mechanism is tech
 
 ---
 
-## ColoniQ™
+## ColonyQ™
 
 ### Colonization-Control Systems
 
 **Platform:** BioActive + Postbiome
 
-ColoniQ™ is built around attachment, establishment, and persistence rather than simply killing. That logic is supported by the broader postbiotic and LAB-bioactive literature, where effects on pathogen inhibition, gut barrier function, host-microbe interaction, and anti-adhesion or anti-biofilm functions are part of the reported mechanism landscape. LAB exopolysaccharides also have documented antipathogenic, anti-biofilm, and intestinal-health relevance in reviews. ([SpringerLink][6])
+ColonyQ™ is built around attachment, establishment, and persistence rather than simply killing. That logic is supported by the broader postbiotic and LAB-bioactive literature, where effects on pathogen inhibition, gut barrier function, host-microbe interaction, and anti-adhesion or anti-biofilm functions are part of the reported mechanism landscape. LAB exopolysaccharides also have documented antipathogenic, anti-biofilm, and intestinal-health relevance in reviews. ([SpringerLink][6])
 
 **Why this matters**
 In many farm systems, the decisive event is not only whether an undesirable microbe survives. It is whether it successfully establishes and persists. Colonization control is therefore a sharper product logic than vague “microbial balance.” ([SpringerLink][6])

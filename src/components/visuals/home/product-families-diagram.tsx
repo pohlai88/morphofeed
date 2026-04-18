@@ -1,4 +1,4 @@
-/** Portfolio families as a hub — six spokes (benchmark §7.5). */
+/** Portfolio families as a hub — six spokes. */
 export function ProductFamiliesDiagram({
   count = 6,
   className = "",

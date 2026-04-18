@@ -1,5 +1,5 @@
 /**
- * Abstract "morphology field" — trapped structure → designed value (benchmark §7.1, §6).
+ * Abstract "morphology field" — trapped structure → designed value.
  * SVG only; no stock imagery.
  */
 export function MorphologyField({ className = "" }: { className?: string }) {

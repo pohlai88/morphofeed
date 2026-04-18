@@ -1,4 +1,4 @@
-/** Abstract “structural lock” stack — pairs with plateau section (benchmark §7.2). */
+/** Abstract “structural lock” stack — pairs with plateau section. */
 export function PlateauLayersDiagram({ className = "" }: { className?: string }) {
   return (
     <svg

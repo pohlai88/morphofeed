@@ -1,4 +1,4 @@
-/** Three-lane bridge — heritage → translation → execution (benchmark §7.3). */
+/** Three-lane bridge — heritage → translation → execution. */
 export function HeritageBridgeDiagram({ className = "" }: { className?: string }) {
   return (
     <svg

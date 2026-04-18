@@ -1,8 +1,22 @@
 /**
- * Site copy sourced from:
- * - src/_docs/benchmark_based_website_redesign_brief.md
- * - src/_docs/product-line/morphofeed.md
+ * Site copy — narrative reference: src/_docs/product-line/morphofeed.md
  */
+
+import {
+  DOC_SCIENCE_HERO,
+  MF_PHOTOS,
+  MF_PRODUCT_CARD_VISUALS,
+  PRODUCT_LINE_HERO,
+  type PhotoCreditData,
+} from "@/content/photo-assets";
+
+export type { PhotoCreditData };
+
+/** Documented Science hero figure — use this in UI instead of importing `photo-assets` alongside this module. */
+export const documentedScienceHeroVisual = {
+  src: DOC_SCIENCE_HERO.src,
+  alt: DOC_SCIENCE_HERO.alt,
+} as const;
 
 /** Benchmark §2, §12 — differentiating thesis */
 export const thesis = {
@@ -15,6 +29,9 @@ export const thesis = {
 /** Benchmark §4 — headline + subheadline */
 export const hero = {
   headline: "We redesign feed ingredients from structure first.",
+  /** Visible hero band — keep concise for ~30% text / ~70% visual balance. */
+  shortSubheadline:
+    "Engineered backward from the ingredient the market should use — fermentation, fractionation, and specification as tools, not the story.",
   subheadline:
     "We study how value is structurally trapped inside feed materials, then engineer fermentation, fractionation, retention, and specification backward from the ingredient the market should use.",
 } as const;
@@ -229,12 +246,18 @@ export const speciesMatrixSection = {
 export const documentedScienceIntro = {
   eyebrow: "Documented Science",
   headline: "Mechanism-defined product lines built on reported microbial control pathways.",
+  /** Visible hero band — keep short (~30% text target). */
+  shortIntro:
+    "Product lines anchored in published microbial control pathways — signaling, biofilm structure, membrane-active acids, peptides, postbiotics, and phage–biofilm dynamics.",
   intro:
     "MorphoFeed does not ask the market to trust fermentation as a story. It builds product lines around microbial and biochemical control points that are already described in the scientific literature: quorum sensing, biofilm structure, membrane-active organic acids, bacteriocin-mediated antagonism, postbiotic function, and phage–biofilm interaction.",
+  shortClosingThesis:
+    "Documented intervention architectures — control points you can design against, not marketing themes.",
   closingThesis:
     "These lines are not organized as marketing themes. They are organized as documented intervention architectures. The science does not prove that every formulation will perform equally in every species — it proves that the control points are real, studied, and usable as the foundation of serious product design.",
   supportLine:
     "Mechanisms documented in peer-reviewed science. Product performance validated by formulation, retained fraction, and application program.",
+  heroPhotoCredit: DOC_SCIENCE_HERO.credit,
 } as const;
 
 export type ProductLineId =
@@ -243,17 +266,25 @@ export type ProductLineId =
   | "acidFlux"
   | "peptiCore"
   | "phagePrime"
-  | "coloniQ";
+  | "colonyQ";
 
 export type ProductLine = {
   id: ProductLineId;
   name: string;
   tagline: string;
   platform: string;
+  /** One-line visible hook; full mechanism copy stays in `summary` / details. */
+  teaserLine: string;
   summary: string;
   whyItMatters: string;
   proofLine: string;
   advanced?: boolean;
+  /** Self-hosted photography for visual-first sections. */
+  photo: {
+    src: string;
+    alt: string;
+    credit: PhotoCreditData;
+  };
 };
 
 export const productLines: ProductLine[] = [
@@ -262,48 +293,72 @@ export const productLines: ProductLine[] = [
     name: "SignalQuench™",
     tagline: "Quorum-quenching systems",
     platform: "Postbiome",
+    teaserLine: "Disrupt density signaling before coordinated virulence and biofilm programs lock in.",
     summary:
       "Interference with quorum sensing — cell-density signaling used to coordinate virulence, biofilm development, and collective adaptation. Reviews describe LAB and LAB-derived molecules as capable of interfering with pathogen quorum sensing systems.",
     whyItMatters:
       "If signaling is disrupted early enough, the target is coordinated behavior: virulence expression, communal persistence, and early biofilm programming — more precise than generic pathogen language.",
     proofLine:
       "Documented science: quorum sensing regulates collective bacterial behavior, including biofilm-associated and virulence-related programs; LAB-derived molecules have reported quorum-interference potential.",
+    photo: {
+      src: PRODUCT_LINE_HERO.signalQuench.src,
+      alt: PRODUCT_LINE_HERO.signalQuench.alt,
+      credit: PRODUCT_LINE_HERO.signalQuench.credit,
+    },
   },
   {
     id: "biofilmX",
     name: "BiofilmX™",
     tagline: "Biofilm-destabilization systems",
     platform: "BioActive + Postbiome",
+    teaserLine: "Target EPS-protected communities — not just planktonic counts.",
     summary:
       "Microbial persistence is often structural. Biofilms are EPS-embedded communities; formation is strongly tied to quorum sensing. LAB biofilms and LAB-derived bioactives are studied as counteracting pathogenic biofilms.",
     whyItMatters:
       "Once biofilm architecture exists, ordinary antimicrobial logic often underperforms. This line targets the protective structure shielding microbes from control efforts.",
     proofLine:
       "Documented science: biofilm formation is QS-linked, and LAB-derived bioactive systems are being studied as antibiofilm tools.",
+    photo: {
+      src: PRODUCT_LINE_HERO.biofilmX.src,
+      alt: PRODUCT_LINE_HERO.biofilmX.alt,
+      credit: PRODUCT_LINE_HERO.biofilmX.credit,
+    },
   },
   {
     id: "acidFlux",
     name: "AcidFlux™",
     tagline: "Membrane-active acid systems",
     platform: "Postbiome",
+    teaserLine: "Undissociated acids cross membranes — energetics and homeostasis load, not a pH slogan.",
     summary:
       "Weak organic acids in undissociated form diffuse across the membrane, acidify the cytoplasm, and force energy expenditure on pH homeostasis — membrane and intracellular energetics, not mere pH.",
     whyItMatters:
       "Acid-active retained fractions deserve mechanism-defined positioning rather than generic fermentation outcomes.",
     proofLine:
       "Documented science: undissociated organic acids are lipid-permeable, cross bacterial membranes, acidify the cytoplasm, and increase cellular energy burden through proton export and pH homeostasis stress.",
+    photo: {
+      src: PRODUCT_LINE_HERO.acidFlux.src,
+      alt: PRODUCT_LINE_HERO.acidFlux.alt,
+      credit: PRODUCT_LINE_HERO.acidFlux.credit,
+    },
   },
   {
     id: "peptiCore",
     name: "PeptiCore™",
     tagline: "Bacteriocin-active systems",
     platform: "Postbiome",
+    teaserLine: "Peptide-mediated antagonism — legible biology, not vague “functional protein” language.",
     summary:
       "Retained peptide-active fractions around LAB bacteriocins — ribosomally synthesized antimicrobial peptides with application potential including GI health, antimicrobial action, and animal production contexts.",
     whyItMatters:
       "Antagonistic peptide biology — specific and scientifically legible, not a vague functional peptide story.",
     proofLine:
       "Documented science: LAB bacteriocins are antimicrobial peptides with reported relevance to gastrointestinal health, veterinary medicine, and microbial control programs.",
+    photo: {
+      src: PRODUCT_LINE_HERO.peptiCore.src,
+      alt: PRODUCT_LINE_HERO.peptiCore.alt,
+      credit: PRODUCT_LINE_HERO.peptiCore.credit,
+    },
   },
   {
     id: "phagePrime",
@@ -311,24 +366,36 @@ export const productLines: ProductLine[] = [
     tagline: "Phage-sensitization systems",
     platform: "BioActive",
     advanced: true,
+    teaserLine: "Improve access to protected populations — sensitization before phage or adjunct strategies bite.",
     summary:
       "Phages studied for biofilm control through EPS degradation, penetration, and structural disruption of protected communities.",
     whyItMatters:
       "Effectiveness depends on whether populations are accessible. This line conditions the landscape — weakening barriers and improving access.",
     proofLine:
       "Documented science: bacteriophages are being actively developed for biofilm control; translation depends on target accessibility, delivery, and context.",
+    photo: {
+      src: PRODUCT_LINE_HERO.phagePrime.src,
+      alt: PRODUCT_LINE_HERO.phagePrime.alt,
+      credit: PRODUCT_LINE_HERO.phagePrime.credit,
+    },
   },
   {
-    id: "coloniQ",
-    name: "ColoniQ™",
+    id: "colonyQ",
+    name: "ColonyQ™",
     tagline: "Colonization-control systems",
     platform: "BioActive + Postbiome",
+    teaserLine: "Shape establishment and persistence — not only instantaneous kill metrics.",
     summary:
       "Attachment, establishment, and persistence — supported by literature on pathogen inhibition, gut barrier, host-microbe interaction, anti-adhesion, and anti-biofilm functions.",
     whyItMatters:
       "The decisive event is often establishment and persistence — sharper than vague microbial balance.",
     proofLine:
       "Documented science: postbiotic and LAB-derived bioactive systems are linked to pathogen inhibition, gut-barrier effects, and antipathogenic / anti-biofilm functions relevant to microbial establishment.",
+    photo: {
+      src: PRODUCT_LINE_HERO.colonyQ.src,
+      alt: PRODUCT_LINE_HERO.colonyQ.alt,
+      credit: PRODUCT_LINE_HERO.colonyQ.credit,
+    },
   },
 ];
 
@@ -366,24 +433,168 @@ export const collaborationSection = {
     "Formulation collaboration, feed trial partnerships, product evaluation, strategic co-development, and regional distribution or manufacturing relationships.",
 } as const;
 
+/** Figma-aligned editorial visuals for homepage rendering (self-hosted WebP). */
+export const heritageJourneyVisuals = [
+  {
+    number: "01",
+    title: "Heritage",
+    body: "Millennia of controlled transformation.",
+    image: MF_PHOTOS.heritageGrain.src,
+    alt: MF_PHOTOS.heritageGrain.alt,
+    credit: MF_PHOTOS.heritageGrain.credit,
+    tone:
+      "bg-[radial-gradient(circle_at_78%_18%,rgba(184,132,45,0.16),transparent_20%),linear-gradient(155deg,rgba(26,20,10,0.58)_0%,rgba(10,10,12,0.08)_44%,rgba(10,10,12,0.02)_100%)]",
+  },
+  {
+    number: "02",
+    title: "Science",
+    body: "Measured, characterized, reproducible.",
+    image: MF_PHOTOS.heritageLab.src,
+    alt: MF_PHOTOS.heritageLab.alt,
+    credit: MF_PHOTOS.heritageLab.credit,
+    tone:
+      "bg-[radial-gradient(circle_at_24%_22%,rgba(104,148,210,0.18),transparent_20%),linear-gradient(155deg,rgba(12,28,54,0.4)_0%,rgba(10,10,12,0.08)_46%,rgba(10,10,12,0.02)_100%)]",
+  },
+  {
+    number: "03",
+    title: "Precision",
+    body: "Engineered for modern nutrition.",
+    image: MF_PHOTOS.heritageIndustrial.src,
+    alt: MF_PHOTOS.heritageIndustrial.alt,
+    credit: MF_PHOTOS.heritageIndustrial.credit,
+    tone:
+      "bg-[radial-gradient(circle_at_78%_18%,rgba(92,107,82,0.18),transparent_20%),linear-gradient(155deg,rgba(14,34,28,0.42)_0%,rgba(10,10,12,0.08)_46%,rgba(10,10,12,0.02)_100%)]",
+  },
+] as const;
+
+export const processArchitectureSteps = [
+  { number: "01", title: "Material Analysis", subtitle: "Structural characterization" },
+  { number: "02", title: "Bioprocess Design", subtitle: "Controlled transformation" },
+  { number: "03", title: "Selective Fractionation", subtitle: "Value isolation" },
+  { number: "04", title: "Specification Control", subtitle: "Quality assurance" },
+  { number: "05", title: "Commercial Product", subtitle: "Market deployment" },
+] as const;
+
+const PRODUCT_SYSTEM_TONES = [
+  "bg-[linear-gradient(180deg,rgba(10,10,12,0.04)_0%,rgba(10,10,12,0.12)_52%,rgba(10,10,12,0.32)_100%)]",
+  "bg-[linear-gradient(180deg,rgba(30,22,56,0.18)_0%,rgba(10,10,12,0.1)_46%,rgba(10,10,12,0.28)_100%)]",
+  "bg-[linear-gradient(180deg,rgba(10,10,12,0.06)_0%,rgba(10,10,12,0.12)_46%,rgba(10,10,12,0.3)_100%)]",
+  "bg-[linear-gradient(180deg,rgba(16,34,32,0.16)_0%,rgba(10,10,12,0.1)_48%,rgba(10,10,12,0.3)_100%)]",
+  "bg-[linear-gradient(180deg,rgba(10,10,12,0.04)_0%,rgba(10,10,12,0.1)_46%,rgba(10,10,12,0.24)_100%)]",
+  "bg-[linear-gradient(180deg,rgba(22,20,44,0.14)_0%,rgba(10,10,12,0.08)_46%,rgba(10,10,12,0.26)_100%)]",
+] as const;
+
+/** Six distinct photos — aligned to `MF_PRODUCT_CARD_VISUALS` registry order. */
+export const productSystemsVisuals = MF_PRODUCT_CARD_VISUALS.map((photo, index) => ({
+  src: photo.src,
+  alt: photo.alt,
+  tone: PRODUCT_SYSTEM_TONES[index]!,
+}));
+
+export const speciesTargetingVisuals = [
+  { src: MF_PHOTOS.farm01.src, alt: MF_PHOTOS.farm01.alt },
+  { src: MF_PHOTOS.farm02.src, alt: MF_PHOTOS.farm02.alt },
+  { src: MF_PHOTOS.farm03.src, alt: MF_PHOTOS.farm03.alt },
+] as const;
+
+export const scienceProductVisuals = [
+  PRODUCT_LINE_HERO.signalQuench.src,
+  PRODUCT_LINE_HERO.biofilmX.src,
+  PRODUCT_LINE_HERO.acidFlux.src,
+  PRODUCT_LINE_HERO.peptiCore.src,
+  PRODUCT_LINE_HERO.phagePrime.src,
+  PRODUCT_LINE_HERO.colonyQ.src,
+] as const;
+
+export const technicalCapabilityVisuals = [
+  {
+    number: "01",
+    title: "Fermentation design",
+    body: "Dominant and supplement bioprocess logic aligned to retained metabolite strategy.",
+    tone:
+      "bg-[radial-gradient(circle_at_78%_18%,rgba(232,228,220,0.12),transparent_16%),linear-gradient(155deg,rgba(8,10,14,1)_0%,rgba(13,20,31,0.98)_48%,rgba(22,46,78,0.9)_100%)]",
+  },
+  {
+    number: "02",
+    title: "Fractionation",
+    body: "Selective retention and removal as product architecture, not accidental output.",
+    tone:
+      "bg-[radial-gradient(circle_at_20%_18%,rgba(92,107,82,0.16),transparent_16%),linear-gradient(150deg,rgba(8,10,13,1)_0%,rgba(14,21,23,0.98)_52%,rgba(24,49,45,0.9)_100%)]",
+  },
+  {
+    number: "03",
+    title: "Retained-value characterization",
+    body: "Measurement that supports specification, not storytelling.",
+    tone:
+      "bg-[radial-gradient(circle_at_78%_18%,rgba(232,228,220,0.12),transparent_16%),linear-gradient(155deg,rgba(8,10,14,1)_0%,rgba(16,20,30,0.98)_50%,rgba(45,33,18,0.9)_100%)]",
+  },
+  {
+    number: "04",
+    title: "Pilot-to-scale thinking",
+    body: "Ideas tested against industrial reality before market promises.",
+    tone:
+      "bg-[radial-gradient(circle_at_76%_20%,rgba(232,228,220,0.1),transparent_16%),linear-gradient(155deg,rgba(8,10,14,1)_0%,rgba(14,19,29,0.98)_52%,rgba(21,34,56,0.92)_100%)]",
+  },
+  {
+    number: "05",
+    title: "Specification discipline",
+    body: "Outputs held to targets the feed industry can actually use.",
+    tone:
+      "bg-[radial-gradient(circle_at_22%_18%,rgba(184,132,45,0.14),transparent_16%),linear-gradient(150deg,rgba(9,10,12,1)_0%,rgba(20,17,18,0.98)_52%,rgba(54,40,22,0.9)_100%)]",
+  },
+  {
+    number: "06",
+    title: "Formulation logic",
+    body: "Ingredient behavior in real matrices, species, and life-stage contexts.",
+    tone:
+      "bg-[radial-gradient(circle_at_80%_16%,rgba(232,228,220,0.1),transparent_16%),linear-gradient(150deg,rgba(8,10,12,1)_0%,rgba(14,20,20,0.98)_54%,rgba(28,49,44,0.9)_100%)]",
+  },
+] as const;
+
 /** Benchmark §8 — per-family product page */
+export type DetailField =
+  | "morphologyProblem"
+  | "designedValue"
+  | "whereItFits"
+  | "whatItIsNot"
+  | "validation";
+
 export type ProductFamilyDetail = {
   slug: string;
   name: string;
+  /** Full positioning paragraph — also exposed inside expandable details for assistive tech. */
   identity: string;
+  /** Short line under the title (visible “hero” copy). */
+  identityLead: string;
+  heroImage: { src: string; alt: string; credit: PhotoCreditData };
   morphologyProblem: string;
   designedValue: string;
   whereItFits: string;
   whatItIsNot: string;
   validation: string;
+  /** One-line leads for visual-first sections; long copy remains in the fields above. */
+  sectionLeads: Record<DetailField, string>;
 };
 
 export const productFamilyDetails: Record<string, ProductFamilyDetail> = {
   "mannan-functional-systems": {
     slug: "mannan-functional-systems",
     name: "Mannan Functional Systems",
+    identityLead: "Carbohydrate interface behavior — how mannan-related structure presents in real matrices.",
     identity:
       "Carbohydrate-interface ingredients built around mannan-related structure and how that structure behaves in real feed matrices.",
+    heroImage: {
+      src: MF_PHOTOS.farm01.src,
+      alt: MF_PHOTOS.farm01.alt,
+      credit: MF_PHOTOS.farm01.credit,
+    },
+    sectionLeads: {
+      morphologyProblem: "Interface behavior is a morphology problem — not just a label claim.",
+      designedValue: "Fractionation toward predictable interface performance.",
+      whereItFits: "Stages where matrix stability and mucosal design materially matter.",
+      whatItIsNot: "Not generic prebiotic language without dose, matrix, and program.",
+      validation: "Analytical anchors and agreed species-stage evaluation tracks.",
+    },
     morphologyProblem:
       "Surface and interface behavior is often treated as a label claim instead of a morphology problem — yet mucosal interface, binding, and competitive exclusion contexts depend on how carbohydrates present in the ration.",
     designedValue:
@@ -398,8 +609,21 @@ export const productFamilyDetails: Record<string, ProductFamilyDetail> = {
   "bran-transformation-systems": {
     slug: "bran-transformation-systems",
     name: "Bran Transformation Systems",
+    identityLead: "Unlock structural grain value beyond conventional grinding alone.",
     identity:
       "Bran-forward systems where structural grain value is unlocked through controlled transformation rather than conventional grinding alone.",
+    heroImage: {
+      src: MF_PHOTOS.heritageGrain.src,
+      alt: MF_PHOTOS.heritageGrain.alt,
+      credit: MF_PHOTOS.heritageGrain.credit,
+    },
+    sectionLeads: {
+      morphologyProblem: "Bran traps nutrient architecture milling alone won’t express.",
+      designedValue: "Transformation pathways that change digestibility and flow.",
+      whereItFits: "Diets where fiber morphology and passage must match objectives.",
+      whatItIsNot: "Not bran as commodity filler without structural logic.",
+      validation: "Digestibility cues, pilot behavior, and farm-relevant formulation tests.",
+    },
     morphologyProblem:
       "Bran carries trapped nutrient and fiber architecture that standard milling does not fully express for the intended animal stage.",
     designedValue:
@@ -414,8 +638,21 @@ export const productFamilyDetails: Record<string, ProductFamilyDetail> = {
   "fast-protein-systems": {
     slug: "fast-protein-systems",
     name: "Fast Protein Systems",
+    identityLead: "Protein engineered for kinetics — timing that matches the performance window.",
     identity:
       "Protein ingredients engineered for release kinetics and amino acid accessibility aligned to intake patterns and stage needs.",
+    heroImage: {
+      src: PRODUCT_LINE_HERO.peptiCore.src,
+      alt: PRODUCT_LINE_HERO.peptiCore.alt,
+      credit: PRODUCT_LINE_HERO.peptiCore.credit,
+    },
+    sectionLeads: {
+      morphologyProblem: "Value is lost when release is mis-timed for the commercial window.",
+      designedValue: "Retention strategy that makes expression legible in formulation.",
+      whereItFits: "Grow-out, transitions — where amino acid timing is decisive.",
+      whatItIsNot: "Not crude protein marketing without formulation context.",
+      validation: "Dose-response, matrix stability, partner-led trial design.",
+    },
     morphologyProblem:
       "Protein value is often lost to wrong kinetics — too slow or too fast for the performance window that matters commercially.",
     designedValue:
@@ -429,8 +666,21 @@ export const productFamilyDetails: Record<string, ProductFamilyDetail> = {
   "postbiotic-functional-systems": {
     slug: "postbiotic-functional-systems",
     name: "Postbiotic Functional Systems",
+    identityLead: "Specification-grade retained fractions — material identity, not fermentation vibes.",
     identity:
       "Retained-function fractions positioned as specification-grade outputs — not as vague fermentation stories.",
+    heroImage: {
+      src: PRODUCT_LINE_HERO.biofilmX.src,
+      alt: PRODUCT_LINE_HERO.biofilmX.alt,
+      credit: PRODUCT_LINE_HERO.biofilmX.credit,
+    },
+    sectionLeads: {
+      morphologyProblem: "Value collapses when fractions drift and claims outrun measurement.",
+      designedValue: "Retention + removal tied to analytical anchors.",
+      whereItFits: "Programs that must survive technical and regulatory review.",
+      whatItIsNot: "Not undifferentiated fermented powder.",
+      validation: "Panels, stability, species-stage evidence co-defined with customers.",
+    },
     morphologyProblem:
       "Postbiotic value collapses when fractions are inconsistent and claims outrun what was retained and measured.",
     designedValue:
@@ -445,8 +695,21 @@ export const productFamilyDetails: Record<string, ProductFamilyDetail> = {
   "energy-carrier-systems": {
     slug: "energy-carrier-systems",
     name: "Energy / Carrier Systems",
+    identityLead: "Energy as matrix behavior — shear, heat, storage, not only kcal/kg.",
     identity:
       "Energy delivery and carrier behavior designed for mixing, stability, and industrial feed production realities.",
+    heroImage: {
+      src: MF_PHOTOS.industrialAerial.src,
+      alt: MF_PHOTOS.industrialAerial.alt,
+      credit: MF_PHOTOS.industrialAerial.credit,
+    },
+    sectionLeads: {
+      morphologyProblem: "Carriers fail in process long before the ration fails on paper.",
+      designedValue: "Lipid and mineral interactions under real process windows.",
+      whereItFits: "Pelleted systems and applications with handling or oxidation losses.",
+      whatItIsNot: "Not generic fat spraying without process discipline.",
+      validation: "Oxidative stability, formulation fit, process window testing.",
+    },
     morphologyProblem:
       "Energy is often specified as a number while ignoring how carriers behave in heat, shear, and storage — where value silently disappears.",
     designedValue:
@@ -459,8 +722,21 @@ export const productFamilyDetails: Record<string, ProductFamilyDetail> = {
   "custom-bioactive-systems": {
     slug: "custom-bioactive-systems",
     name: "Custom Bioactive Systems",
+    identityLead: "Joint definition of targets — then build backward with stage gates.",
     identity:
       "Co-developed bioactive architectures for partners with explicit targets, constraints, and commercial timelines.",
+    heroImage: {
+      src: PRODUCT_LINE_HERO.colonyQ.src,
+      alt: PRODUCT_LINE_HERO.colonyQ.alt,
+      credit: PRODUCT_LINE_HERO.colonyQ.credit,
+    },
+    sectionLeads: {
+      morphologyProblem: "Off-catalog fails when the morphology problem isn’t jointly defined.",
+      designedValue: "Shared gates for retained function and specification.",
+      whereItFits: "Exclusivity, regional constraints, species-specific innovation.",
+      whatItIsNot: "Not R&D theater without acceptance criteria.",
+      validation: "Stage-gated: characterization → pilot → scale → claims.",
+    },
     morphologyProblem:
       "Off-catalog ingredients often fail because the morphology problem was never jointly defined.",
     designedValue:
